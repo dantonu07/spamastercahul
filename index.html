@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPA MASTER | ИП Корина КАРП — Профессиональная косметика для волос</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f8f9fa; color: #333; line-height: 1.6; }
+    
+    /* Header */
+    header { background: linear-gradient(135deg, #2c5f41 0%, #4a8c6a 100%); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
+    .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span { color: #a8d8b5; }
+    .contacts-header { text-align: right; font-size: 14px; }
+    .contacts-header a { color: white; text-decoration: none; }
+    
+    /* Navigation */
+    nav { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; padding: 0 20px; flex-wrap: wrap; }
+    .nav-container a { padding: 15px 20px; text-decoration: none; color: #333; font-weight: 500; transition: 0.3s; }
+    .nav-container a:hover { background: #4a8c6a; color: white; }
+    
+    /* Hero */
+    .hero { 
+      background: linear-gradient(rgba(44,95,65,0.85), rgba(44,95,65,0.7)), 
+                  url('https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=1200&h=400&fit=crop'); 
+      background-size: cover; 
+      background-position: center;
+      color: white; 
+      text-align: center; 
+      padding: 100px 20px; 
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .hero p { font-size: 22px; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .btn { background: #a8d8b5; color: #2c5f41; padding: 15px 35px; text-decoration: none; border-radius: 30px; font-weight: bold; transition: 0.3s; display: inline-block; font-size: 16px; }
+    .btn:hover { background: #2c5f41; color: white; transform: scale(1.05); }
+    
+    /* Categories */
+    .categories { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 40px; color: #2c5f41; font-size: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; }
+    .category-card { 
+      background: white; 
+      padding: 30px 20px; 
+      text-align: center; 
+      border-radius: 15px; 
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+      transition: 0.3s; 
+      text-decoration: none; 
+      color: #333;
+      border: 2px solid transparent;
+    }
+    .category-card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2); 
+      border-color: #4a8c6a;
+    }
+    .category-card .icon { font-size: 48px; margin-bottom: 15px; display: block; }
+    .category-card strong { display: block; font-size: 18px; margin-bottom: 5px; color: #2c5f41; }
+    .category-card small { color: #666; }
+    
+    /* Products Section */
+    .products { background: white; padding: 60px 20px; }
+    .products-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+    .product-card { 
+      background: #f8f9fa; 
+      border-radius: 15px; 
+      overflow: hidden; 
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .product-image { 
+      width: 100%; 
+      height: 250px; 
+      object-fit: cover; 
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .product-info { padding: 20px; }
+    .product-title { font-size: 18px; font-weight: bold; color: #2c5f41; margin-bottom: 10px; }
+    .product-desc { font-size: 14px; color: #666; margin-bottom: 15px; }
+    .product-price { font-size: 22px; color: #4a8c6a; font-weight: bold; }
+    .product-btn { 
+      width: 100%; 
+      padding: 12px; 
+      background: #4a8c6a; 
+      color: white; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .product-btn:hover { background: #2c5f41; }
+    
+    /* Features */
+    .features { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 60px 20px; }
+    .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+    .feature { text-align: center; padding: 30px 20px; background: white; border-radius: 15px; box-shadow: 0 3px 15px rgba(0,0,0,0.08); }
+    .feature .icon { font-size: 56px; margin-bottom: 20px; display: block; }
+    .feature h3 { color: #2c5f41; margin-bottom: 15px; font-size: 22px; }
+    .feature p { color: #666; line-height: 1.8; }
+    
+    /* About Section */
+    .about { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+    .about-content { 
+      background: white; 
+      padding: 50px; 
+      border-radius: 15px; 
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-image { 
+      border-radius: 10px; 
+      overflow: hidden;
+      background: linear-gradient(135deg, #a8d8b5 0%, #4a8c6a 100%);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+    }
+    .about h2 { color: #2c5f41; margin-bottom: 20px; font-size: 32px; }
+    .about p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+    
+    /* Contact Bar */
+    .contact-bar { background: #2c5f41; color: white; padding: 30px; text-align: center; }
+    .contact-bar a { color: #a8d8b5; text-decoration: none; margin: 0 15px; font-weight: 500; }
+    .contact-bar a:hover { text-decoration: underline; }
+    
+    /* Footer */
+    footer { background: #1a3a2a; color: #ccc; padding: 50px 20px 20px; }
+    .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 30px; }
+    .footer-section h4 { color: white; margin-bottom: 20px; font-size: 18px; }
+    .footer-section p { line-height: 1.8; margin-bottom: 10px; }
+    .footer-section a { color: #a8d8b5; text-decoration: none; display: block; margin: 8px 0; transition: 0.3s; }
+    .footer-section a:hover { color: white; padding-left: 5px; }
+    .social-links { display: flex; gap: 15px; margin-top: 15px; }
+    .social-links a { 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      width: 40px; 
+      height: 40px; 
+      background: #2c5f41; 
+      border-radius: 50%; 
+      transition: 0.3s;
+    }
+    .social-links a:hover { background: #4a8c6a; transform: scale(1.1); }
+    .copyright { text-align: center; padding-top: 30px; border-top: 1px solid #3a5a4a; font-size: 14px; color: #999; }
+    
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6); }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .header-container { flex-direction: column; text-align: center; }
+      .contacts-header { text-align: center; margin-top: 10px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 18px; }
+      .about-content { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">🌿 SPA <span>MASTER</span></div>
+      <div class="contacts-header">
+        📞 <a href="tel:+37367583138">+373-675-83138</a><br>
+        ✉️ <a href="mailto:dantonu07@gmail.com">dantonu07@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#home">🏠 Главная</a>
+      <a href="#catalog">📦 Каталог</a>
+      <a href="#products">🛍️ Товары</a>
+      <a href="#about">ℹ️ О нас</a>
+      <a href="#features">✨ Преимущества</a>
+      <a href="#contacts">📞 Контакты</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>SPA MASTER</h1>
+    <p>Профессиональный уход за волосами с натуральными ингредиентами</p>
+    <p style="font-size: 18px; margin-bottom: 40px;">Здоровая кожа головы — роскошные волосы</p>
+    <a href="#catalog" class="btn">📦 Смотреть каталог</a>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="catalog">
+    <h2 class="section-title">📂 Каталог продукции</h2>
+    <div class="grid">
+      <a href="#products" class="category-card">
+        <span class="icon">🧴</span>
+        <strong>Шампуни</strong>
+        <small>30+ товаров</small>
+      </a>
+      <a href="#products" class="category-card">
+        <span class="icon">💧</span>
+        <strong>Бальзамы</strong>
+        <small>11+ товаров</small>
+      </a>
+      <a href="#products" class="category-card">
+        <span class="icon">🥄</span>
+        <strong>Маски для волос</strong>
+        <small>11+ товаров</small>
+      </a>
+      <a href="#products" class="category-card">
+        <span class="icon">🎨</span>
+        <strong>Краски и оксиданты</strong>
+        <small>41+ товар</small>
+      </a>
+      <a href="#products" class="category-card">
+        <span class="icon">✨</span>
+        <strong>Масла и витамины</strong>
+        <small>26+ товаров</small>
+      </a>
+      <a href="#products" class="category-card">
+        <span class="icon">💨</span>
+        <strong>Стайлинг</strong>
+        <small>14+ товаров</small>
+      </a>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">🛍️ Популярные товары</h2>
+      <div class="products-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-image">🧴</div>
+          <div class="product-info">
+            <div class="product-title">SPA MASTER Sensitive Cream-Shampoo</div>
+            <div class="product-desc">Bio-Botanical крем-шампунь для чувствительной кожи головы. Без SLS.</div>
+            <div class="product-price">от 250 MDL</div>
+            <button class="product-btn" onclick="orderProduct('Sensitive Cream-Shampoo')">📱 Заказать</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-image">💧</div>
+          <div class="product-info">
+            <div class="product-title">SPA MASTER Hydrating Balsam</div>
+            <div class="product-desc">Увлажняющий бальзам с экстрактом алоэ вера и пантенолом</div>
+            <div class="product-price">от 220 MDL</div>
+            <button class="product-btn" onclick="orderProduct('Hydrating Balsam')">📱 Заказать</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-image">🥄</div>
+          <div class="product-info">
+            <div class="product-title">SPA MASTER Repairing Mask</div>
+            <div class="product-desc">Восстанавливающая маска с кератином и маслами</div>
+            <div class="product-price">от 280 MDL</div>
+            <button class="product-btn" onclick="orderProduct('Repairing Mask')">📱 Заказать</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-image">🎨</div>
+          <div class="product-info">
+            <div class="product-title">SPA MASTER Hair Color</div>
+            <div class="product-desc">Стойкая краска для волос с аммиаком и без. 40+ оттенков</div>
+            <div class="product-price">от 180 MDL</div>
+            <button class="product-btn" onclick="orderProduct('Hair Color')">📱 Заказать</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <h2 class="section-title" style="margin-bottom: 50px;">✨ Почему выбирают нас</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="icon">🌿</span>
+        <h3>Натуральный состав</h3>
+        <p>Экстракты трав, витамины и био-ингредиенты для здорового ухода за волосами и кожей головы</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🔬</span>
+        <h3>Профессиональное качество</h3>
+        <p>Разработано совместно с трихологами и ведущими стилистами Европы</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🚚</span>
+        <h3>Доставка по Молдове</h3>
+        <p>Быстрая доставка в Кагул и по всей стране. Самовывоз из магазина</p>
+      </div>
+      <div class="feature">
+        <span class="icon">💰</span>
+        <h3>Доступные цены</h3>
+        <p>Профессиональная косметика по ценам, которые вам понравятся</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-content">
+      <div class="about-image">🏪</div>
+      <div>
+        <h2>О магазине ИП "Корина КАРП"</h2>
+        <p>Мы — официальный дистрибьютор профессиональной косметики <strong>SPA MASTER</strong> в Молдове.</p>
+        <p>Наш магазин расположен в городе Кагул по адресу: <strong>ул. Матеевич, 8С</strong></p>
+        <p>Мы предлагаем широкий ассортимент профессиональной косметики для волос: шампуни, бальзамы, маски, краски, масла и стайлинговые средства.</p>
+        <p><strong>Наша миссия</strong> — сделать профессиональный уход за волосами доступным для каждого!</p>
+        <br>
+        <a href="#contacts" class="btn">📞 Связаться с нами</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Bar -->
+  <div class="contact-bar" id="contacts">
+    <h3 style="margin-bottom: 20px; font-size: 24px;">📞 Свяжитесь с нами</h3>
+    <p style="margin-bottom: 20px; font-size: 16px;">
+      📍 мун. Кагул, ул. Матеевич, 8С &nbsp;|&nbsp; 
+      🕐 Пн-Пт: 9:00 - 15:00
+    </p>
+    <p style="margin-bottom: 20px;">
+      📱 <a href="tel:+37367583138">+373-675-83138</a> &nbsp;|&nbsp; 
+      ✉️ <a href="mailto:dantonu07@gmail.com">dantonu07@gmail.com</a>
+    </p>
+    <p>
+      📘 <a href="https://www.facebook.com/profile.php?id=61586389704696" target="_blank">Facebook</a>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>🏢 ИП "Корина КАРП"</h4>
+        <p>Официальный дистрибьютор профессиональной косметики SPA MASTER в Молдове</p>
+        <p>Качество, проверенное временем</p>
+      </div>
+      <div class="footer-section">
+        <h4>📞 Контакты</h4>
+        <a href="tel:+37367583138">📱 +373-675-83138</a>
+        <a href="mailto:dantonu07@gmail.com">✉️ dantonu07@gmail.com</a>
+        <a href="#">📍 Кагул, ул. Матеевич, 8С</a>
+      </div>
+      <div class="footer-section">
+        <h4>🕐 Режим работы</h4>
+        <p><strong>Понедельник — Пятница</strong></p>
+        <p>9:00 — 15:00</p>
+        <p style="margin-top: 10px; color: #999;">Суббота — Воскресенье: выходной</p>
+      </div>
+      <div class="footer-section">
+        <h4>📱 Мы в соцсетях</h4>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61586389704696" target="_blank" title="Facebook">📘</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+        <p style="margin-top: 15px; font-size: 13px;">Подписывайтесь на наши новости и акции!</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 ИП "Корина КАРП". Все права защищены.<br>
+      <a href="#" style="color: #999; margin-top: 10px; display: inline-block;">Политика конфиденциальности</a> &nbsp;|&nbsp; 
+      <a href="#" style="color: #999; margin-top: 10px; display: inline-block;">Условия использования</a>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/37367583138" class="whatsapp-float" title="Написать в WhatsApp" target="_blank">💬</a>
+
+  <script>
+    // Order Product Function
+    function orderProduct(productName) {
+      const message = `Здравствуйте! Интересует товар: ${productName}. Можете ли вы предоставить дополнительную информацию?`;
+      const whatsappUrl = `https://wa.me/37367583138?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
